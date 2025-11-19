@@ -1,0 +1,38 @@
+package br.com.alunoonline.api.service;
+
+import br.com.alunoonline.api.enums.MatriculaStatusEnum;
+import br.com.alunoonline.api.model.MatriculaAluno;
+import br.com.alunoonline.api.repository.MatriculaAlunoRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
+
+@Service
+public class MatriculaAlunoService {
+
+    @Autowired
+    MatriculaAlunoRepository matriculaAlunoRepository;
+
+
+    public void matricular(MatriculaAluno matriculaAluno) {
+        matriculaAluno.setStatus(MatriculaStatusEnum.MATRICULADO);
+        matriculaAlunoRepository.save(matriculaAluno);
+    }
+
+    public void trancarMatricula(Long id) {
+        MatriculaAluno MatriculaAluno = matriculaAluno =
+                matriculaAlunoRepository.findById(id)
+                        .orElseThrow(() ->
+                                new ResponseStatusException(HttpStatus.NOT_FOUND,
+                                        "Matricula Aluno não encontrada!"));
+
+        if (matriculaAluno.getStatus().equals(MatriculaAlunoStatusEnum.MATRICULADO))
+            matriculaAluno.setStatus(MatriculaStatusEnum.TRANCADO);
+    }
+}else{
+    throw new
+ResponseStatusException(HttpStatus.BAD_REQUEST, "Só é possível trancar com o status MATRICULADO");
+
+
+
